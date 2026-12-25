@@ -1,0 +1,24 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk-siem
+    hostname: splunk-siem
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      # Override with strong values in a local .env file before running
+      - SPLUNK_PASSWORD=${SPLUNK_PASSWORD:-ChangeMeSplunk123!}
+      - SPLUNK_HEC_TOKEN=${SPLUNK_HEC_TOKEN:-00000000-0000-0000-0000-000000000000}
+    # Bound to localhost only for isolated lab safety
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:9997:9997"
+    volumes:
+      - splunk-var:/opt/splunk/var
+      - splunk-etc:/opt/splunk/etc
+    restart: unless-stopped
+
+volumes:
+  splunk-var:
+  splunk-etc:
